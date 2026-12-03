@@ -1,7 +1,7 @@
 /* eslint-disable e2e/no-direct-click -- The SecretsView test API does not expose the new copy action yet. */
 import type { Test, TestApi } from '@lvce-editor/test-with-playwright'
 
-export const name = 'secrets-view-copy-without-reveal'
+export const name = 'secrets-view-copy'
 
 export const test: Test = async ({ expect, SecretsView }: TestApi) => {
   await SecretsView.show()

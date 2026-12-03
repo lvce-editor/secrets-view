@@ -1,7 +1,7 @@
 /* eslint-disable e2e/no-direct-click -- The SecretsView test API does not expose the new view-level and delete actions yet. */
 import type { Test, TestApi } from '@lvce-editor/test-with-playwright'
 
-export const name = 'secrets-view-stage-delete'
+export const name = 'secrets-view-delete'
 
 export const test: Test = async ({ expect, SecretsView }: TestApi) => {
   await SecretsView.show()

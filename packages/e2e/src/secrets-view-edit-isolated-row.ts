@@ -1,7 +1,7 @@
 /* eslint-disable e2e/no-direct-click -- The SecretsView test API still targets the removed row-level Edit action. */
 import type { Test, TestApi } from '@lvce-editor/test-with-playwright'
 
-export const name = 'secrets-view-view-level-edit'
+export const name = 'secrets-view-edit-isolated-row'
 
 export const test: Test = async ({ expect, SecretsView }: TestApi) => {
   await SecretsView.show()
