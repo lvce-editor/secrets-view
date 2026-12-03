@@ -1,3 +1,4 @@
+import type { Rpc } from '@lvce-editor/rpc'
 import { beforeEach, expect, test } from '@jest/globals'
 import { PlatformType } from '@lvce-editor/constants'
 import { MainProcess } from '@lvce-editor/rpc-registry'
@@ -11,19 +12,26 @@ import * as RendererProcess from '../src/parts/RendererProcess/RendererProcess.t
 import { save } from '../src/parts/Save/Save.ts'
 import { toggleReveal } from '../src/parts/ToggleReveal/ToggleReveal.ts'
 
-const createRpc = (commands: Readonly<Record<string, (...args: readonly any[]) => any>>): any => {
-  const invocations: any[] = []
+interface TestRpc extends Rpc {
+  readonly invocations: readonly unknown[]
+}
+
+const createRpc = (commands: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>): TestRpc => {
+  const invocations: unknown[] = []
   return {
     dispose(): Promise<void> {
       return Promise.resolve()
     },
     invocations,
-    invoke(method: string, ...params: readonly any[]): any {
+    async invoke(method: string, ...params: readonly unknown[]): Promise<unknown> {
       invocations.push([method, ...params])
       return commands[method]?.(...params)
     },
     invokeAndTransfer(): Promise<void> {
       return Promise.resolve()
+    },
+    send(method: string, ...params: readonly unknown[]): void {
+      invocations.push([method, ...params])
     },
   }
 }
@@ -54,7 +62,7 @@ beforeEach(() => {
 
 test('edit loads all values after the view-level action', async () => {
   const mockRpc = createRpc({
-    'SecretStorage.get'(_extensionId: string, key: string) {
+    'SecretStorage.get'(_extensionId: unknown, key: unknown) {
       return `${key}-value`
     },
   })

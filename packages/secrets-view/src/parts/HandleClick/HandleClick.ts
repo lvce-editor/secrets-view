@@ -7,7 +7,7 @@ import * as Save from '../Save/Save.ts'
 import * as ToggleReveal from '../ToggleReveal/ToggleReveal.ts'
 
 export const handleClick = (state: SecretsViewState, action: string): SecretsViewState | Promise<SecretsViewState> => {
-  const [kind, rawIndex] = action.split(':')
+  const [kind, rawIndex] = action.split(':', 2)
   const index = Number(rawIndex)
   switch (kind) {
     case 'cancel':

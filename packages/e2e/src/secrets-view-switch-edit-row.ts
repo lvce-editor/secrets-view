@@ -1,7 +1,7 @@
 /* eslint-disable e2e/no-direct-click -- The SecretsView test API does not expose the new reveal action yet. */
 import type { Test, TestApi } from '@lvce-editor/test-with-playwright'
 
-export const name = 'secrets-view-reveal-isolated-row'
+export const name = 'secrets-view-switch-edit-row'
 
 export const test: Test = async ({ expect, SecretsView }: TestApi) => {
   await SecretsView.show()
