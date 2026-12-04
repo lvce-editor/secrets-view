@@ -10,5 +10,5 @@ export const getSecretValue = async (secret: Secret): Promise<string> => {
   if (PlatformState.get() !== PlatformType.Electron) {
     return ''
   }
-  return (await MainProcess.invoke('SecretStorage.get', secret.extensionId, secret.key)) ?? ''
+  return (await MainProcess.getSecret(secret.extensionId, secret.key)) ?? ''
 }
