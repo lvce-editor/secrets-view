@@ -24,11 +24,13 @@ export const save = async (state: SecretsViewState): Promise<SecretsViewState> =
   } catch (error) {
     const message = error instanceof Error && error.message ? error.message : String(error)
     return {
+      // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- runs via wrapCommand (HandleClick/CommandMap); moving to wrapAsyncCommand getState/updateState is a broader refactor
       ...state,
       errorMessage: SecretsViewStrings.failedToSaveSecrets(message),
     }
   }
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- runs via wrapCommand (HandleClick/CommandMap); moving to wrapAsyncCommand getState/updateState is a broader refactor
     ...state,
     deletedIndices: [],
     editingValues: [],

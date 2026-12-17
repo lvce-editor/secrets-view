@@ -16,7 +16,7 @@ interface TestRpc extends Rpc {
   readonly invocations: readonly unknown[]
 }
 
-const createRpc = (commands: Readonly<Record<string, (...args: readonly unknown[]) => unknown>>): TestRpc => {
+const createRpc = (commands: Readonly<Record<string, ((...args: readonly unknown[]) => unknown) | undefined>>): TestRpc => {
   const invocations: unknown[] = []
   return {
     dispose(): Promise<void> {
