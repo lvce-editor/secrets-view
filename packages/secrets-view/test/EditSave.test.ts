@@ -74,7 +74,7 @@ test('edit loads all values after the view-level action', async () => {
     originalValues: ['token-value', 'refresh-token-value'],
     secretValues: ['token-value', 'refresh-token-value'],
   })
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['SecretStorage.get', 'sample.extension', 'token'],
     ['SecretStorage.get', 'sample.extension', 'refresh-token'],
   ])
@@ -117,7 +117,7 @@ test('save stores changed values and commits staged deletions', async () => {
   const result = await save(editingState)
 
   expect(result).toMatchObject({ editMode: false, secrets: [{ extensionId: 'sample.extension', key: 'token' }] })
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['SecretStorage.store', 'sample.extension', 'token', 'updated-token'],
     ['SecretStorage.delete', 'sample.extension', 'refresh-token'],
   ])
@@ -193,9 +193,9 @@ test('copy retrieves the selected secret without revealing it', async () => {
 
   const result = await copySecret(state, 1)
 
-  expect(result.revealedIndices).toEqual([])
-  expect(mainRpc.invocations).toEqual([['SecretStorage.get', 'sample.extension', 'refresh-token']])
-  expect(rendererRpc.invocations).toEqual([['ClipBoard.writeText', 'plain-text']])
+  expect(result.revealedIndices).toStrictEqual([])
+  expect(mainRpc.invocations).toStrictEqual([['SecretStorage.get', 'sample.extension', 'refresh-token']])
+  expect(rendererRpc.invocations).toStrictEqual([['ClipBoard.writeText', 'plain-text']])
 })
 
 test('copy exposes clipboard failures without revealing the value', async () => {
